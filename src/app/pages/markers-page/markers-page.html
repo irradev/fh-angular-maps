@@ -1,0 +1,39 @@
+<div #map class="h-[calc(60vh-65px)] sm:h-[calc(100vh-65px)] w-full"></div>
+<section class="h-[40vh] p-2 sm:p-0 sm:h-auto flex gap-2 items-start sm:absolute top-20 left-5 z-0">
+    <div class=" w-[260px] bg-white rounded-lg shadow-lg ">
+        <h2 class="text-2xl font-bold mb-2 px-4 pt-4 text-slate-600">Markers</h2>
+        <hr>
+        <ul class="mt-3 mb-4 overflow-y-auto max-h-[200px] sm:max-h-none">
+            @for (marker of markers(); track marker.id) {
+            <li class="py-1 px-4 text-slate-500 cursor-pointer hover:bg-blue-400 hover:text-white transition-colors flex items-center justify-between"
+                [class.bg-blue-500]="marker.id === selectedMarker()?.id"
+                [class.text-white]="marker.id === selectedMarker()?.id" (click)="goToMarker(marker)">
+                <p>
+                    Lng: {{ marker.marker.getLngLat().lng | number:'1.4-4' }},
+                    Lat: {{ marker.marker.getLngLat().lat | number:'1.4-4' }}
+                </p>
+                <div [style.background-color]="marker.marker._color" class="w-4 h-4 rounded-full"></div>
+            </li>
+            } @empty {
+            <p class="text-center text-gray-400 text-sm italic">Click on the map to add a marker</p>
+            }
+        </ul>
+    </div>
+
+    <div class="flex flex-col gap-2">
+        @if (selectedMarker()) {
+        <div class="bg-white rounded-lg shadow-lg p-4">
+            <h2 class="text-2xl font-bold mb-2 text-slate-600">Marker Options</h2>
+            <hr class="mb-2">
+            <button class="btn btn-circle btn-error" (click)="deleteMarker()">
+                <shared-delete-icon />
+
+            </button>
+        </div>
+        }
+
+        @if (markers().length > 0) {
+        <button class="btn btn-error" (click)="removeAllMarkers()">Remove all markers</button>
+        }
+    </div>
+</section>
